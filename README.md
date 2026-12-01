@@ -1,8 +1,6 @@
 # Java Sudoku
 
-Originally built as a college project in 2019.
-
-A Java desktop app for solving 9×9 Sudoku puzzles. Enter the starting digits in Swing or JavaFX and let the shared solver fill in the blanks. The solver stores the board as an integer matrix, uses a custom set to find legal digits for each empty cell, and backtracks recursively when a choice leads to a dead end.
+A Java desktop app for solving 9×9 Sudoku puzzles, built as a college project in 2019. Enter a puzzle’s starting digits in either the Swing or JavaFX interface. Both use the same solver, which represents the board as a 9×9 integer matrix and uses a custom set to find valid candidates for each empty cell. The solver tries those candidates recursively and backtracks when a choice leads to a dead end.
 
 ## The Sudoku problem
 
