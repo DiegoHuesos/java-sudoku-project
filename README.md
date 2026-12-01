@@ -4,7 +4,28 @@ Originally built as a college project in 2019.
 
 A Sudoku desktop app with a board solver, candidate calculation, and a custom set implementation. It includes Swing and JavaFX interfaces.
 
-`src/CODE/` contains the Sudoku logic. `src/CONJUNTO/` contains the set and iterator.
+## The Sudoku problem
+
+Given a partially filled 9×9 grid, fill the empty cells so that every row, column, and 3×3 box contains the digits 1 through 9 exactly once. The starting digits stay fixed.
+
+## Architecture
+
+| Component | Responsibility |
+| --- | --- |
+| [Swing interface](src/GUI_SWING) | Provides an editable grid in a Swing view and connects it to the solver through a controller. |
+| [JavaFX interface](src/GUI_FXML) | Defines the grid and controls in FXML and passes the entered puzzle to the same solver. |
+| [Sudoku solver](src/CODE/SudokuKaji.java) | Stores the board in a two-dimensional integer array, uses zero for empty cells, and searches for a solution. |
+| [Set and iterator](src/CONJUNTO) | Provide a generic, array-backed set for computing and iterating through candidate digits. |
+
+The project uses JDK 8, NetBeans/Ant project files, and JUnit 4.
+
+## How the solver finds a solution
+
+1. Find the next empty cell in row order.
+2. Collect the digits already present in its row, column, and box. Take the union of those sets and subtract it from the set of digits 1 through 9. For example, if the three regions together contain `1, 2, 3, 5, 7, 8, 9`, the candidates are `4` and `6`.
+3. Try each candidate in turn and recursively solve the remaining cells. If a branch runs out of options, reset the cell to zero and backtrack. The search stops at the first completed board or when it reaches its time limit.
+
+The custom set makes the rules part of candidate generation, so the search only tries digits that satisfy the current row, column, and box constraints.
 
 ## Run on Windows
 
