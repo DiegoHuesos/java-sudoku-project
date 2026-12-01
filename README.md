@@ -1,5 +1,7 @@
 # Java Sudoku
 
+Originally built as a college project in 2019.
+
 A Sudoku desktop app with a board solver, candidate calculation, and a custom set implementation. It includes Swing and JavaFX interfaces.
 
 `src/CODE/` contains the Sudoku logic. `src/CONJUNTO/` contains the set and iterator.
