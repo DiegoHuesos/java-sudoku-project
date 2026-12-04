@@ -2,6 +2,12 @@
 
 A Java desktop app for solving 9×9 Sudoku puzzles, built as a college project in 2019. Enter a puzzle’s starting digits in either the Swing or JavaFX interface. Both use the same solver, which represents the board as a 9×9 integer matrix and uses a custom set to find valid candidates for each empty cell. The solver tries those candidates recursively and backtracks when a choice leads to a dead end.
 
+| Board | Swing | JavaFX |
+| --- | --- | --- |
+| Empty | <img src="docs/screenshots/swing-empty.png" alt="Swing Sudoku board: Empty" width="420"> | <img src="docs/screenshots/javafx-empty.png" alt="JavaFX Sudoku board: Empty" width="420"> |
+| Starting digits | <img src="docs/screenshots/swing-starting-digits.png" alt="Swing Sudoku board: Starting digits" width="420"> | <img src="docs/screenshots/javafx-starting-digits.png" alt="JavaFX Sudoku board: Starting digits" width="420"> |
+| Solved | <img src="docs/screenshots/swing-solved.png" alt="Swing Sudoku board: Solved" width="420"> | <img src="docs/screenshots/javafx-solved.png" alt="JavaFX Sudoku board: Solved" width="420"> |
+
 ## The Sudoku problem
 
 Given a partially filled 9×9 grid, fill the empty cells so that every row, column, and 3×3 box contains the digits 1 through 9 exactly once. The starting digits stay fixed.
@@ -25,18 +31,39 @@ The project uses JDK 8, NetBeans/Ant project files, and JUnit 4.
 
 The custom set makes the rules part of candidate generation, so the search only tries digits that satisfy the current row, column, and box constraints.
 
-## Run on Windows
+## Build and run on Windows
 
-Use JDK 8. Use a distribution that includes JavaFX 8 to compile all sources, as in the verified build below. From the repository root in PowerShell:
+Open PowerShell in the repository root. Set `$jdk` to the `bin` folder of a JDK 8 installation that includes JavaFX 8. Use your own path if it differs from the example.
 
 ~~~powershell
-New-Item -ItemType Directory -Force build/classes | Out-Null
-$sources = (Get-ChildItem src -Recurse -Filter '*.java').FullName
-javac -encoding UTF-8 -d build/classes $sources
-java -cp "build/classes;src" GUI_SWING.MainSwing_KajiMaki
+$jdk = 'C:\Program Files\Java\jdk1.8.0_162\bin'
+& "$jdk\javac.exe" -version
+& "$jdk\java.exe" -version
 ~~~
 
-For the JavaFX interface, run `java -cp "build/classes;src" GUI_FXML.MainFX_KajiMaki`. The source directory on the runtime classpath makes UI assets available. You can also open the existing project in NetBeans and run the Swing entry point.
+Both checks should show `1.8.0` followed by an update number.
+
+### Compile both interfaces
+
+~~~powershell
+New-Item -ItemType Directory -Force 'build/classes' | Out-Null
+$sources = (Get-ChildItem 'src' -Recurse -Filter '*.java').FullName
+& "$jdk\javac.exe" -encoding UTF-8 -d 'build/classes' $sources
+~~~
+
+### Run Swing
+
+~~~powershell
+& "$jdk\java.exe" -cp 'build/classes;src' GUI_SWING.MainSwing_KajiMaki
+~~~
+
+### Run JavaFX
+
+~~~powershell
+& "$jdk\java.exe" -cp 'build/classes;src' GUI_FXML.MainFX_KajiMaki
+~~~
+
+The `src` classpath entry lets JavaFX load its FXML and other resources. JavaFX 8 may print a warning because the FXML declares JavaFX 10.0.1. You can also open the included Ant project in NetBeans and select the Swing or JavaFX main class.
 
 ## Tests
 
