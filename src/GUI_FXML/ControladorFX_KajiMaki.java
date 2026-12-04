@@ -317,6 +317,9 @@ public class ControladorFX_KajiMaki extends MainFX_KajiMaki implements Initializ
         
         try{
             sudo.resuelve();
+        } catch (IllegalArgumentException e) {
+            noSol.setText("Tablero inválido");
+            return;
         }catch(Exception e){
             noSol.setText("Exceso de tiempo o memoria");
             throw new RuntimeException("Tiempo");

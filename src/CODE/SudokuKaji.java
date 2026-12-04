@@ -188,7 +188,42 @@ public class SudokuKaji {
     /**
      * SOLUCIONA EL SUDOKU SOBRE LA MATRIZ TABLERO
      */
-    public void resuelve(){
+    public void resuelve() {
+        validaTablero();
+        buscaSolucion();
+    }
+
+    private void validaTablero() {
+        if (tablero == null || tablero.length != 9) {
+            throw new IllegalArgumentException("El tablero debe tener 9 filas.");
+        }
+
+        boolean[][] filas = new boolean[9][10];
+        boolean[][] columnas = new boolean[9][10];
+        boolean[][] cuadrantes = new boolean[9][10];
+        for (int fila = 0; fila < 9; fila++) {
+            if (tablero[fila] == null || tablero[fila].length != 9) {
+                throw new IllegalArgumentException("Cada fila debe tener 9 casillas.");
+            }
+
+            for (int columna = 0; columna < 9; columna++) {
+                int valor = tablero[fila][columna];
+                if (valor == 0) {
+                    continue;
+                }
+                int cuadrante = (fila / 3) * 3 + columna / 3;
+                if (valor < 1 || valor > 9 || filas[fila][valor]
+                        || columnas[columna][valor] || cuadrantes[cuadrante][valor]) {
+                    throw new IllegalArgumentException("El tablero contiene valores invalidos.");
+                }
+                filas[fila][valor] = true;
+                columnas[columna][valor] = true;
+                cuadrantes[cuadrante][valor] = true;
+            }
+        }
+    }
+
+    private void buscaSolucion(){
         
         lleno = estaLleno();
         
@@ -214,7 +249,7 @@ public class SudokuKaji {
             
             while(it.hasNext() && !lleno){
                 tablero[pos[0]][pos[1]] = it.next(); // PROBAR CON ESTE NUMERO EN LA POSICION VACIA
-                resuelve();
+                buscaSolucion();
                                     
             }
             if( !lleno )

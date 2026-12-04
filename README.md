@@ -68,7 +68,7 @@ Fill the empty cells so each row, column, and 3×3 box contains the digits 1 thr
 
 ## Tests
 
-The [JUnit tests](test/CODE/SudokuKajiTest.java) cover checking whether a board is full, computing the candidates for an empty cell, and solving a puzzle. All three passed on JDK 8 with JUnit 4.13.2 and Hamcrest Core 1.3.
+The [JUnit tests](test/CODE/SudokuKajiTest.java) cover checking whether a board is full, computing candidates, solving a puzzle, and rejecting invalid starting digits. All five passed on JDK 8 with JUnit 4.13.2 and Hamcrest Core 1.3.
 
 ## License
 

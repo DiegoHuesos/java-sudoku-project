@@ -518,6 +518,9 @@ public class ControladorSwing_KajiMaki extends VistaSwing_KajiMaki{
                 b_8_7.setText(""+matrix[8][7]);
                 b_8_8.setText(""+matrix[8][8]);
             }
+        } catch (IllegalArgumentException e) {
+            areaRes.setText("Tablero inválido");
+            return;
         }catch(Exception e){
             areaRes.setText("Exceso de tiempo o memoria"); 
         }

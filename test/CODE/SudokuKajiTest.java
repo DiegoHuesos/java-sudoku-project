@@ -126,4 +126,20 @@ public class SudokuKajiTest {
         Assert.assertArrayEquals(expResult, result);
     }
 
+    @Test(expected = IllegalArgumentException.class)
+    public void rejectsDuplicateDigitsOnFullBoard() {
+        int[][] invalid = new int[9][9];
+        for (int row = 0; row < 9; row++) {
+            invalid[row] = sudoResuelto[row].clone();
+        }
+        invalid[0][0] = invalid[0][1];
+        new SudokuKaji(invalid).resuelve();
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void rejectsOutOfRangeDigit() {
+        int[][] invalid = new int[9][9];
+        invalid[0][0] = 10;
+        new SudokuKaji(invalid).resuelve();
+    }
 }
